@@ -76,11 +76,10 @@ button { font: inherit; }
 .main-nav a { color: #c3ccce; font-size: 12px; text-decoration: none; transition: color .18s ease; }
 .main-nav a:hover, .main-nav a:focus-visible { color: var(--cyan); }
 .header-phone {
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding: 8px 31px 8px 14px;
+  padding: 8px 14px;
   border: 1px solid rgba(56, 192, 208, .56);
   text-decoration: none;
   transition: background .2s ease, border-color .2s ease;
@@ -88,7 +87,6 @@ button { font: inherit; }
 .header-phone:hover { border-color: var(--cyan); background: rgba(56, 192, 208, .08); }
 .header-phone__label { color: #9baaae; font-size: 7px; font-weight: 800; letter-spacing: .18em; }
 .header-phone > span:nth-child(2) { color: var(--white); font-size: 12px; font-weight: 750; white-space: nowrap; }
-.header-phone__arrow { position: absolute; top: 50%; right: 10px; transform: translateY(-50%); color: var(--cyan); font-size: 17px; }
 
 .hero {
   position: relative;
@@ -382,10 +380,9 @@ h1 em, h2 em { color: var(--cyan); font-family: var(--serif); font-weight: 400; 
   .brand__icon svg { width: 30px; height: 30px; }
   .brand__word { font-size: 13px; }
   .brand__word > span { font-size: 7px; }
-  .header-phone { gap: 0; padding: 6px 23px 6px 9px; }
+  .header-phone { gap: 0; padding: 6px 9px; }
   .header-phone__label { font-size: 6px; }
   .header-phone > span:nth-child(2) { font-size: 10px; }
-  .header-phone__arrow { right: 7px; font-size: 14px; }
   .main-nav { order: 3; width: 100%; justify-content: space-between; padding: 9px 0 10px; border-top: 1px solid var(--line-dark); }
   .main-nav a { font-size: 10px; }
   .hero { display: flex; flex-direction: column; align-items: stretch; gap: 22px; min-height: auto; padding: 50px 5vw 0; }
