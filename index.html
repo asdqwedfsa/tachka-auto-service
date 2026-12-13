@@ -3,175 +3,664 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11181b">
-  <meta name="description" content="Автосервис «Тачка» в Казани: опытные мастера, гарантия на работы, запчасти в наличии и под заказ. Работаем круглосуточно.">
-  <title>Тачка — автосервис 24/7 в Казани</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="data.js" defer></script>
-  <script src="app.js" defer></script>
+  <meta name="theme-color" content="#111312">
+  <meta name="description" content="Автосервис «Тачка» в Казани. Для всех марок, круглосуточно. Адрес: Малая Заречная улица, 11.">
+  <title>Тачка — автосервис в Казани</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f3f5ef;
+      --muted: #9da69f;
+      --bg: #111312;
+      --panel: #1b201d;
+      --panel-soft: #202722;
+      --acid: #ff8737;
+      --acid-dark: #e86628;
+      --line: rgba(235, 243, 234, .12);
+      --max: 1240px;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--acid);
+      outline-offset: 4px;
+    }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .skip {
+      position: absolute; left: 16px; top: -60px; z-index: 20;
+      padding: 10px 14px; background: var(--acid); color: #141711;
+      border-radius: 8px; font-weight: 700;
+    }
+    .skip:focus { top: 16px; }
+
+    .header {
+      position: absolute; z-index: 10; inset: 0 0 auto;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .nav {
+      min-height: 82px; display: flex; align-items: center;
+      justify-content: space-between; gap: 30px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 11px;
+      text-decoration: none; font-weight: 850; letter-spacing: -.04em;
+      font-size: 1.32rem;
+    }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      color: #12160e; background: var(--acid); border-radius: 12px;
+      font-weight: 950; font-size: .94rem; letter-spacing: -.06em;
+      transform: rotate(-6deg);
+    }
+    .brand-mark span { transform: rotate(6deg); }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      color: #d3d9d3; text-decoration: none; font-size: .94rem;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--acid); }
+    .nav-call {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 11px 16px; border: 1px solid rgba(255,135,55,.46);
+      border-radius: 999px; text-decoration: none; font-weight: 700;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .nav-call:hover { background: var(--acid); color: #141711; transform: translateY(-2px); }
+    .nav-call svg { width: 16px; height: 16px; }
+    .menu-button {
+      display: none; width: 44px; height: 44px; border: 1px solid var(--line);
+      border-radius: 12px; color: var(--ink); background: transparent;
+    }
+
+    .hero {
+      position: relative; min-height: 760px; display: grid; align-items: center;
+      overflow: hidden; isolation: isolate;
+      background:
+        radial-gradient(ellipse at 74% 44%, rgba(255,110,38,.20), transparent 34%),
+        radial-gradient(ellipse at 14% 12%, rgba(65,84,67,.18), transparent 42%),
+        linear-gradient(112deg, #121513 0%, #171d19 53%, #101311 100%);
+    }
+    .hero::before {
+      content: ""; position: absolute; z-index: -1; inset: auto -10% -31% 29%;
+      height: 65%; border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(255,126,49,.13), transparent 68%);
+      filter: blur(24px); animation: breathe 8s ease-in-out infinite;
+    }
+    .hero-grid {
+      position: absolute; z-index: -1; inset: 0; opacity: .14;
+      background-image: linear-gradient(rgba(225,240,222,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(225,240,222,.08) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 72%, transparent);
+    }
+    .hero-inner {
+      display: grid; grid-template-columns: minmax(0, .88fr) minmax(440px, 1.12fr);
+      align-items: center; gap: 22px; padding-top: 85px; padding-bottom: 48px;
+    }
+    .eyebrow {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--acid); text-transform: uppercase; letter-spacing: .16em;
+      font-weight: 800; font-size: .74rem;
+    }
+    .eyebrow-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--acid);
+      box-shadow: 0 0 14px rgba(255,135,55,.75);
+    }
+    h1 {
+      max-width: 680px; margin: 22px 0 20px;
+      font-size: clamp(3.2rem, 7.5vw, 6.7rem); line-height: .96;
+      letter-spacing: -.075em; font-weight: 850;
+    }
+    h1 span { color: var(--acid); }
+    .hero-copy {
+      max-width: 445px; margin: 0; color: #c3cbc3;
+      font-size: clamp(1.05rem, 1.6vw, 1.22rem); line-height: 1.65;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button {
+      min-height: 54px; display: inline-flex; align-items: center; justify-content: center;
+      gap: 10px; padding: 0 21px; border: 1px solid transparent; border-radius: 999px;
+      text-decoration: none; font-weight: 800; transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-3px); }
+    .button-primary { background: var(--acid); color: #171b12; }
+    .button-primary:hover { background: #d2ff7b; }
+    .button-secondary { border-color: rgba(242,247,240,.3); color: var(--ink); background: rgba(255,255,255,.025); }
+    .button-secondary:hover { border-color: var(--acid); background: rgba(255,135,55,.08); }
+    .button svg { width: 18px; height: 18px; }
+    .hero-note { margin: 17px 0 0; color: #89938b; font-size: .82rem; }
+
+    .hero-art {
+      position: relative; min-width: 0; margin: 0 -7% 0 -1%;
+      animation: art-in .9s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .garage-stamp { position: absolute; z-index: 2; top: 10%; right: 12%; display: flex; align-items: center; gap: 10px; padding: 9px 12px 9px 9px; border: 1px solid rgba(255,135,55,.42); background: linear-gradient(135deg, rgba(42,27,19,.96), rgba(17,19,18,.78)); box-shadow: 0 14px 40px rgba(0,0,0,.32); transform: rotate(3deg); backdrop-filter: blur(12px); }
+    .garage-stamp span { display: grid; place-items: center; min-width: 39px; height: 34px; padding: 0 6px; background: var(--acid); color: #171310; font-size: .73rem; font-weight: 950; letter-spacing: .08em; }
+    .garage-stamp b { color: #f4e8df; font-size: .61rem; line-height: 1.25; letter-spacing: .11em; }
+    .hero-art svg { display: block; width: 100%; overflow: visible; }
+    .hero-art .car-body { transform-origin: 50% 70%; animation: car-float 5.2s ease-in-out infinite; }
+    .hero-art .light-beam { animation: beam 4s ease-in-out infinite alternate; }
+    .art-label {
+      position: absolute; right: 12%; bottom: 4%;
+      padding: 7px 10px; border: 1px solid rgba(255,255,255,.12);
+      border-radius: 999px; background: rgba(12,15,13,.7);
+      color: #c1c8c0; font-size: .72rem; backdrop-filter: blur(10px);
+    }
+    .hero-stats {
+      grid-column: 1 / -1; display: flex; align-items: center; gap: 0;
+      margin-top: 4px; padding-top: 26px; border-top: 1px solid var(--line);
+    }
+    .stat { display: flex; align-items: center; gap: 11px; padding: 0 32px; border-right: 1px solid var(--line); }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border: 0; }
+    .stat-icon {
+      width: 35px; height: 35px; display: grid; place-items: center;
+      color: var(--acid); border: 1px solid rgba(255,135,55,.3); border-radius: 50%;
+    }
+    .stat-icon svg { width: 17px; height: 17px; }
+    .stat strong { display: block; font-size: .97rem; line-height: 1.2; }
+    .stat small { display: block; margin-top: 3px; color: var(--muted); font-size: .78rem; }
+
+    .section { padding: 112px 0; }
+    .section-heading {
+      display: flex; align-items: end; justify-content: space-between; gap: 30px;
+      margin-bottom: 38px;
+    }
+    .section-kicker {
+      margin: 0 0 12px; color: var(--acid); font-size: .76rem; font-weight: 850;
+      letter-spacing: .15em; text-transform: uppercase;
+    }
+    h2 {
+      max-width: 700px; margin: 0; font-size: clamp(2.2rem, 4.5vw, 4rem);
+      line-height: 1.03; letter-spacing: -.055em;
+    }
+    .section-intro { max-width: 420px; margin: 0; color: var(--muted); font-size: 1.02rem; }
+
+    .services { background: #171b18; }
+    .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .service-card {
+      min-height: 190px; padding: 24px; border: 1px solid var(--line); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+      transition: border-color .25s ease, transform .25s ease, background .25s ease;
+    }
+    .service-card:hover {
+      border-color: rgba(255,135,55,.55); transform: translateY(-5px);
+      background: linear-gradient(145deg, rgba(255,135,55,.09), rgba(255,255,255,.015));
+    }
+    .service-icon {
+      width: 43px; height: 43px; display: grid; place-items: center;
+      color: var(--acid); border-radius: 13px; background: rgba(255,135,55,.10);
+    }
+    .service-icon svg { width: 21px; height: 21px; }
+    .service-card h3 { margin: 22px 0 0; font-size: 1.08rem; line-height: 1.35; letter-spacing: -.02em; }
+    .service-card p { margin: 9px 0 0; color: var(--muted); font-size: .9rem; }
+    .service-footnote { margin: 24px 0 0; color: #aab3ab; font-size: .9rem; }
+
+    .about-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 62px; align-items: center; }
+    .about-visual {
+      position: relative; min-height: 405px; overflow: hidden; border-radius: 24px;
+      background:
+        radial-gradient(circle at 74% 27%, rgba(255,135,55,.26), transparent 27%),
+        linear-gradient(145deg, #27322b, #181d19 70%);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .about-visual::before, .about-visual::after {
+      content: ""; position: absolute; border: 1px solid rgba(255,135,55,.18);
+      border-radius: 50%; transform: rotate(-22deg);
+    }
+    .about-visual::before { width: 460px; height: 185px; left: -55px; top: 103px; }
+    .about-visual::after { width: 520px; height: 230px; left: -81px; top: 80px; }
+    .visual-wheel {
+      position: absolute; width: 220px; height: 220px; left: 50%; top: 48%;
+      transform: translate(-50%,-50%); border: 18px solid #252c27; border-radius: 50%;
+      box-shadow: inset 0 0 0 3px rgba(255,135,55,.7), 0 0 40px rgba(0,0,0,.4);
+    }
+    .visual-wheel::before, .visual-wheel::after {
+      content: ""; position: absolute; inset: 18px; border: 2px dashed rgba(255,135,55,.38); border-radius: 50%;
+    }
+    .visual-wheel::after { inset: 62px; border-style: solid; border-width: 1px; }
+    .visual-wheel-core {
+      position: absolute; left: 50%; top: 50%; width: 30px; height: 30px;
+      transform: translate(-50%,-50%); border-radius: 50%; background: var(--acid);
+      box-shadow: 0 0 25px rgba(255,135,55,.7);
+    }
+    .visual-caption {
+      position: absolute; left: 24px; right: 24px; bottom: 22px;
+      display: flex; align-items: end; justify-content: space-between; gap: 15px;
+    }
+    .visual-caption strong { font-size: 1.13rem; }
+    .visual-caption span { color: #b6c0b7; font-size: .81rem; }
+    .about-copy h2 { margin-bottom: 22px; }
+    .about-copy > p { max-width: 530px; color: #b5beb6; font-size: 1.06rem; }
+    .fact-list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+    .fact-list li { display: flex; align-items: flex-start; gap: 12px; color: #d8ded8; }
+    .check {
+      flex: 0 0 22px; width: 22px; height: 22px; display: grid; place-items: center;
+      margin-top: 1px; border-radius: 50%; color: #10150e; background: var(--acid);
+      font-size: .72rem; font-weight: 900;
+    }
+
+    .photos { padding: 0 0 112px; }
+    .photo-card {
+      position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center;
+      gap: 35px; padding: 42px 48px; overflow: hidden; border: 1px solid rgba(255,135,55,.2);
+      border-radius: 24px; background:
+        radial-gradient(ellipse at 85% 50%, rgba(255,135,55,.13), transparent 38%),
+        linear-gradient(115deg, #1d241f, #181d19);
+    }
+    .photo-card::after {
+      content: "17"; position: absolute; right: 18%; bottom: -96px;
+      color: rgba(255,135,55,.055); font-size: 19rem; font-weight: 900;
+      line-height: 1; letter-spacing: -.1em; pointer-events: none;
+    }
+    .photo-card .section-kicker { margin-bottom: 10px; }
+    .photo-card h2 { max-width: 620px; font-size: clamp(2rem, 3.8vw, 3.3rem); }
+    .photo-card p:last-child { max-width: 600px; margin: 14px 0 0; color: #b7c0b8; }
+    .photo-action { position: relative; z-index: 1; white-space: nowrap; }
+
+    .contact { background: #171b18; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .contact-card {
+      min-height: 250px; padding: 30px; border: 1px solid var(--line);
+      border-radius: 20px; background: var(--panel);
+    }
+    .contact-top { display: flex; align-items: center; gap: 13px; margin-bottom: 28px; }
+    .contact-top .service-icon { width: 46px; height: 46px; }
+    .contact-top h3 { margin: 0; font-size: 1.12rem; }
+    .contact-value { margin: 0; font-size: clamp(1.34rem, 2.4vw, 1.9rem); font-weight: 800; letter-spacing: -.035em; }
+    .contact-meta { margin: 7px 0 0; color: var(--muted); }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 9px; margin-top: 21px;
+      color: var(--acid); text-decoration: none; font-weight: 750;
+    }
+    .contact-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .contact-link svg { width: 17px; height: 17px; }
+    .contact-full { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .contact-full .contact-top { margin-bottom: 14px; }
+    .contact-full .contact-value { font-size: 1.25rem; }
+    .contact-full .contact-meta { max-width: 520px; }
+
+    .source-note {
+      padding: 22px 0; border-top: 1px solid var(--line); color: #929b93;
+      font-size: .82rem;
+    }
+    .source-note a { color: #c4d2c2; text-underline-offset: 3px; }
+    .footer {
+      padding: 25px 0 34px; display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; color: #828b83; font-size: .83rem;
+    }
+    .footer .brand { color: var(--ink); font-size: 1.08rem; }
+    .footer .brand-mark { width: 31px; height: 31px; border-radius: 10px; font-size: .8rem; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .service-card:nth-child(2) { transition-delay: .06s; }
+    .service-card:nth-child(3) { transition-delay: .12s; }
+    .service-card:nth-child(4) { transition-delay: .18s; }
+    .service-card:nth-child(5) { transition-delay: .04s; }
+    .service-card:nth-child(6) { transition-delay: .1s; }
+    .service-card:nth-child(7) { transition-delay: .16s; }
+    .service-card:nth-child(8) { transition-delay: .22s; }
+    @keyframes art-in { from { opacity: 0; transform: translateX(30px) scale(.97); } to { opacity: 1; transform: translateX(0) scale(1); } }
+    @keyframes car-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes breathe { 0%,100% { opacity: .55; transform: scale(.92); } 50% { opacity: .95; transform: scale(1.05); } }
+    @keyframes beam { from { opacity: .16; } to { opacity: .42; } }
+
+    @media (max-width: 940px) {
+      .hero { min-height: auto; }
+      .hero-inner { grid-template-columns: 1fr; padding-top: 155px; padding-bottom: 45px; }
+      .hero-art { position: absolute; right: -17%; top: 155px; width: 67%; opacity: .48; }
+      .hero-copy, h1, .hero-actions, .hero-note { position: relative; z-index: 1; }
+      .hero-copy { max-width: 500px; }
+      .hero-stats { margin-top: 30px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr 1fr; gap: 34px; }
+      .about-visual { min-height: 350px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(var(--max), calc(100% - 36px)); }
+      .nav { min-height: 72px; }
+      .nav-links {
+        display: none; position: absolute; top: 72px; left: 18px; right: 18px;
+        flex-direction: column; align-items: stretch; gap: 0; padding: 8px 18px;
+        border: 1px solid var(--line); border-radius: 16px; background: #1a201b;
+        box-shadow: 0 18px 40px rgba(0,0,0,.35);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .nav-links a:last-child { border: 0; }
+      .nav-call { margin-left: auto; padding: 10px 12px; font-size: .84rem; }
+      .nav-call svg { display: none; }
+      .menu-button { display: grid; place-items: center; }
+      .menu-button svg { width: 21px; height: 21px; }
+      .hero-inner { padding-top: 132px; gap: 0; }
+      h1 { font-size: clamp(3.2rem, 15vw, 5rem); margin-top: 20px; }
+      .hero-art { top: 180px; right: -32%; width: 90%; opacity: .23; }
+      .hero-copy { font-size: 1rem; }
+      .hero-actions { gap: 9px; margin-top: 24px; }
+      .button { min-height: 50px; padding: 0 16px; font-size: .93rem; }
+      .hero-stats { gap: 18px; align-items: flex-start; flex-wrap: wrap; padding-top: 21px; }
+      .stat { padding: 0 16px 0 0; border: 0; gap: 8px; }
+      .stat-icon { width: 31px; height: 31px; }
+      .stat strong { font-size: .86rem; }
+      .stat small { font-size: .72rem; }
+      .section { padding: 78px 0; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 26px; }
+      .section-intro { font-size: .96rem; }
+      .service-grid { gap: 9px; }
+      .service-card { min-height: 168px; padding: 17px; border-radius: 15px; }
+      .service-card h3 { margin-top: 16px; font-size: .99rem; }
+      .service-card p { font-size: .82rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .about-visual { min-height: 320px; order: 2; }
+      .about-copy { order: 1; }
+      .photos { padding: 0 0 78px; }
+      .photo-card { grid-template-columns: 1fr; gap: 25px; padding: 28px 24px; }
+      .photo-action { justify-self: start; }
+      .photo-card::after { right: 2%; font-size: 12rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-card { min-height: 225px; padding: 24px; }
+      .contact-full { grid-column: auto; align-items: flex-start; flex-direction: column; }
+      .footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#advantages">Перейти к преимуществам</a>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Тачка — на главную">
-      <span class="brand__icon" aria-hidden="true">
-        <svg viewBox="0 0 42 42" fill="none">
-          <circle cx="21" cy="21" r="18" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M8 24h26l-3-7H13l-5 7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-          <circle cx="14" cy="26" r="3" fill="#33bdd0"/>
-          <circle cx="29" cy="26" r="3" fill="#33bdd0"/>
-          <path d="M5 33h32" stroke="currentColor" stroke-width="1.5"/>
-        </svg>
-      </span>
-      <span class="brand__word">ТАЧКА<span>АВТОСЕРВИС</span></span>
-    </a>
-    <nav class="main-nav" aria-label="Основная навигация">
-      <a href="#advantages">Преимущества</a>
-      <a href="#services">Услуги</a>
-      <a href="#contacts">Контакты</a>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <header class="header">
+    <nav class="nav wrap" aria-label="Основная навигация">
+      <a class="brand" href="#top" aria-label="Тачка — на главную">
+        <span class="brand-mark"><span>ТЧ</span></span><span>тачка</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#services">Услуги</a>
+        <a href="#about">О мастерской</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+      <a class="nav-call" href="tel:+79393800021">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2 1.5a15 15 0 0 0 5.5 5.5L15 14l5 2v3c0 1.1-.9 2-2 2C10 21 3 14 3 6c0-1.1.9-2 2-2Z"/></svg>
+        Позвонить
+      </a>
+      <button class="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </nav>
-    <a class="header-phone" data-phone-link href="tel:+79393800021" aria-label="Позвонить в автосервис Тачка">
-      <span class="header-phone__label">КРУГЛОСУТОЧНО</span>
-      <span data-phone>+7 (939) 380-00-21</span>
-    </a>
   </header>
 
-  <main>
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero__copy">
-        <p class="eyebrow"><span class="eyebrow__rule"></span><span data-category>АВТОСЕРВИС</span><span class="eyebrow__sep">/</span><span data-city>КАЗАНЬ</span></p>
-        <h1 id="hero-title">На дороге<br>важна <em>уверенность.</em></h1>
-        <p class="hero__lead">Опытные мастера, гарантия на работы и нужные запчасти — в наличии или под заказ. Автосервис «Тачка» работает круглосуточно.</p>
-        <div class="hero__actions">
-          <a class="button button--teal" data-phone-link href="tel:+79393800021"><span>Позвонить в сервис</span><span aria-hidden="true">↗</span></a>
-          <a class="button button--outline" data-card-link href="https://2gis.ru/kazan/firm/70000001116126848" target="_blank" rel="noopener noreferrer"><span>Проложить маршрут</span><span aria-hidden="true">↗</span></a>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-inner wrap">
+        <div class="hero-text">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Автосервис в Казани</div>
+          <h1>Тачка<br><span>в порядке.</span></h1>
+          <p class="hero-copy">Обслуживание автомобилей любых марок. Мастерская работает круглосуточно.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="tel:+79393800021">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2 1.5a15 15 0 0 0 5.5 5.5L15 14l5 2v3c0 1.1-.9 2-2 2C10 21 3 14 3 6c0-1.1.9-2 2-2Z"/></svg>
+              Позвонить в сервис
+            </a>
+            <a class="button button-secondary" href="https://2gis.ru/kazan/firm/70000001116126848" target="_blank" rel="noopener noreferrer">
+              Карточка 2ГИС
+            </a>
+          </div>
+          <p class="hero-note">Стоимость работ в карточке не указана — уточните по телефону.</p>
         </div>
-        <div class="hero__proof">
-          <span class="proof-star" aria-hidden="true">✳</span>
-          <span><strong>Работаем 24/7</strong><small>Заезжайте в удобное время</small></span>
-          <span class="proof-divider" aria-hidden="true"></span>
-          <span><strong data-review-count>11 оценок</strong><small>Карточка сервиса в 2ГИС</small></span>
-        </div>
-      </div>
-
-      <div class="hero__art">
-        <div class="plate" role="img" aria-label="Стилизованная металлическая вывеска автосервиса Тачка">
-          <span class="plate__bolt plate__bolt--tl" aria-hidden="true"></span>
-          <span class="plate__bolt plate__bolt--tr" aria-hidden="true"></span>
-          <span class="plate__bolt plate__bolt--bl" aria-hidden="true"></span>
-          <span class="plate__bolt plate__bolt--br" aria-hidden="true"></span>
-          <div class="plate__inner">
-            <p class="plate__eyebrow"><span></span> АВТОСЕРВИС <span></span></p>
-            <div class="plate__emblem">
-              <span class="plate__orbit plate__orbit--one"></span>
-              <span class="plate__orbit plate__orbit--two"></span>
-              <svg class="plate__car" viewBox="0 0 480 230" fill="none" role="img" aria-labelledby="car-title car-desc">
-                <title id="car-title">Классический автомобиль</title>
-                <desc id="car-desc">Линейная иллюстрация автомобиля в бирюзовом круге.</desc>
-                <path d="M76 143c15-5 30-12 42-29l31-44c8-12 20-18 35-18h101c18 0 32 8 41 23l32 50 39 15c13 5 22 17 22 31v21H62v-21c0-13 5-23 14-28Z" fill="#151d20" stroke="#d8e1e3" stroke-width="7" stroke-linejoin="round"/>
-                <path d="m161 106 23-35c4-7 11-11 20-11h81c10 0 17 4 22 13l20 33H161Z" fill="#31afc0" stroke="#d8e1e3" stroke-width="5" stroke-linejoin="round"/>
-                <path d="m251 61 2 45m-91 1 23-35m122 35-20-33" stroke="#172125" stroke-width="5"/>
-                <path d="M67 146h42m255 4h41" stroke="#36c0d0" stroke-width="11" stroke-linecap="round"/>
-                <circle cx="148" cy="185" r="31" fill="#11181b" stroke="#d8e1e3" stroke-width="7"/>
-                <circle cx="148" cy="185" r="12" fill="#33bdd0"/>
-                <circle cx="355" cy="185" r="31" fill="#11181b" stroke="#d8e1e3" stroke-width="7"/>
-                <circle cx="355" cy="185" r="12" fill="#33bdd0"/>
-                <path d="M39 216h402M46 35h46m250 0h90M18 45h23m410 0h18" stroke="#42b9c9" stroke-width="3" stroke-linecap="round"/>
-                <path d="m110 117-28 1m287 0 29 1M105 128l-34 2m327-2 34 2" stroke="#85d7df" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-              </svg>
-              <span class="plate__spark plate__spark--left" aria-hidden="true">✳</span>
-              <span class="plate__spark plate__spark--right" aria-hidden="true">✳</span>
-            </div>
-            <div class="plate__wordmark">ТАЧКА</div>
-            <div class="plate__underline" aria-hidden="true"></div>
-            <div class="plate__claims">
-              <span>ОПЫТНЫЕ МАСТЕРА</span>
-              <span>РАБОТА С ГАРАНТИЕЙ</span>
-              <span>ЗАПЧАСТИ В НАЛИЧИИ И ПОД ЗАКАЗ</span>
-            </div>
-            <div class="plate__discount"><span>ДЛЯ ВАШЕГО АВТО</span><strong>СКИДКИ ДО <b>10%</b></strong></div>
-            <div class="plate__footer"><span>КАЗАНЬ · 24/7</span><span>ВСЕ МАРКИ</span></div>
+        <figure class="hero-art" aria-labelledby="art-caption">
+          <div class="garage-stamp" aria-hidden="true"><span>СТО</span><b>ДИАГНОСТИКА<br>И РЕМОНТ</b></div>
+          <svg viewBox="0 0 760 520" role="img" aria-labelledby="car-title car-desc">
+            <title id="car-title">Иллюстрация автомобиля в сервисной зоне</title>
+            <desc id="car-desc">Авторская векторная иллюстрация, не фотография мастерской.</desc>
+            <defs>
+              <linearGradient id="carPaint" x1="120" y1="170" x2="620" y2="380" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f0f3e7"/><stop offset=".46" stop-color="#b8c2b4"/><stop offset="1" stop-color="#69776b"/>
+              </linearGradient>
+              <linearGradient id="glass" x1="340" y1="150" x2="500" y2="260" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#22352d"/><stop offset="1" stop-color="#101915"/>
+              </linearGradient>
+              <linearGradient id="lift" x1="640" y1="120" x2="640" y2="420" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ff8737"/><stop offset="1" stop-color="#a4421e"/>
+              </linearGradient>
+              <radialGradient id="floorGlow" cx="0" cy="0" r="1" gradientTransform="matrix(310 0 0 70 394 393)" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ff8737" stop-opacity=".38"/><stop offset="1" stop-color="#ff8737" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="shadow" x="42" y="126" width="701" height="319" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+                <feGaussianBlur stdDeviation="13"/>
+              </filter>
+            </defs>
+            <ellipse cx="398" cy="393" rx="310" ry="70" fill="url(#floorGlow)"/>
+            <path d="M105 401h586" stroke="#71806f" stroke-opacity=".35" stroke-width="2"/>
+            <path d="M622 115h35v287h-35z" fill="#252d28" stroke="#65402e" stroke-width="2"/>
+            <path d="M628 125h23v269h-23z" fill="#34251f"/>
+            <path d="M650 138h5v74h-5z" fill="url(#lift)"/>
+            <path d="M623 318h53v9h-53z" rx="4" fill="#ff8737"/>
+            <path d="M96 354 604 354 713 392 178 414Z" fill="#000" opacity=".55" filter="url(#shadow)"/>
+            <g class="car-body">
+              <path d="m122 334 24-37c16-25 43-42 73-48l93-18 83-71c22-19 50-30 80-31l72-2c39-1 75 17 97 48l44 61 39 22c18 10 29 28 29 49v24c0 15-12 27-27 27H684c-6-34-34-59-69-59s-63 25-69 59H334c-6-34-34-59-69-59s-63 25-69 59h-47c-20 0-35-16-35-35v-4Z" fill="url(#carPaint)" stroke="#d7e1d3" stroke-width="3"/>
+              <path d="m329 230 76-64c19-16 42-25 67-26l69-2c31-1 60 14 79 39l37 51-328 2Z" fill="url(#glass)" stroke="#95a394" stroke-width="2"/>
+              <path d="m417 166-68 64 129-1v-97h-3c-22 0-42 12-58 34Z" fill="#22352d" stroke="#7d9180" stroke-width="2"/>
+              <path d="m490 132-4 97 166-1-36-48c-17-24-45-39-75-40l-51-8Z" fill="#18251f" stroke="#7d9180" stroke-width="2"/>
+              <path d="M339 237h303" stroke="#9eaaa0" stroke-width="2" opacity=".8"/>
+              <path d="m143 303 35-5-8 22-38 8 11-25Z" fill="#ff8737" stroke="#ffd1a8" stroke-width="2"/>
+              <path d="m676 286 36 16-4 17-44-5 12-28Z" fill="#f3f2d8" stroke="#fff" stroke-width="2"/>
+              <path d="M204 264c20-5 49-9 76-11" stroke="#f8fff2" stroke-opacity=".74" stroke-width="3"/>
+              <path d="M528 242h54" stroke="#d8e2d6" stroke-width="3" opacity=".68"/>
+              <path d="M276 241c-4 19-9 40-12 61m252-65-5 65" stroke="#87948a" stroke-width="2" opacity=".65"/>
+              <path d="M193 357c7-31 34-54 66-54 32 0 59 23 66 54" fill="#141816" stroke="#728072" stroke-width="3"/>
+              <path d="M546 357c7-31 34-54 66-54 32 0 59 23 66 54" fill="#141816" stroke="#728072" stroke-width="3"/>
+              <circle cx="259" cy="357" r="34" fill="#171c19" stroke="#c1ccbf" stroke-width="3"/>
+              <circle cx="259" cy="357" r="21" fill="#323b34" stroke="#a9ba9d" stroke-width="2"/>
+              <circle cx="259" cy="357" r="7" fill="#ff8737"/>
+              <circle cx="611" cy="357" r="34" fill="#171c19" stroke="#c1ccbf" stroke-width="3"/>
+              <circle cx="611" cy="357" r="21" fill="#323b34" stroke="#a9ba9d" stroke-width="2"/>
+              <circle cx="611" cy="357" r="7" fill="#ff8737"/>
+              <path d="M132 335h30m524 0h19" stroke="#151a16" stroke-width="5" stroke-linecap="round"/>
+              <path d="M462 247c2 5 7 9 13 9h15" stroke="#ff8737" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <path class="light-beam" d="M605 141 490 293h166l-51-152Z" fill="#ff8737" opacity=".12"/>
+            <circle cx="657" cy="125" r="6" fill="#ff8737"/>
+            <circle cx="657" cy="125" r="15" fill="#ff8737" opacity=".17"/>
+            <path d="M113 172h88M99 186h55" stroke="#ff8737" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <figcaption class="art-label" id="art-caption">Авторская иллюстрация, не фото объекта</figcaption>
+        </figure>
+        <div class="hero-stats" aria-label="Кратко о сервисе">
+          <div class="stat">
+            <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <span><strong>24/7</strong><small>Круглосуточно</small></span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16h16l-2-7H6l-2 7Z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M8 9l2-3h4l2 3"/></svg></span>
+            <span><strong>Все марки</strong><small>Легковые автомобили</small></span>
+          </div>
+          <div class="stat">
+            <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg></span>
+            <span><strong>Казань</strong><small>Малая Заречная, 11</small></span>
           </div>
         </div>
-        <p class="hero__art-caption"><span class="cyan-dot"></span> СЕРВИС, КОТОРЫЙ РАБОТАЕТ КРУГЛОСУТОЧНО</p>
-      </div>
-      <div class="hero__base"><span>МАЛАЯ ЗАРЕЧНАЯ, 11 · КАЗАНЬ</span><span>АВТОСЕРВИС «ТАЧКА» <b aria-hidden="true">↓</b></span></div>
-    </section>
-
-    <section class="advantages section-light" id="advantages" aria-labelledby="advantages-title">
-      <div class="section-shell">
-        <div class="section-label"><span>01 — НАШ ПОДХОД</span><span>БЕЗ ЛИШНИХ ОБЕЩАНИЙ</span></div>
-        <div class="section-heading">
-          <div><p class="eyebrow eyebrow--dark"><span class="eyebrow__rule"></span> АВТОСЕРВИС «ТАЧКА»</p><h2 id="advantages-title">Надёжность<br><em>в каждой детали.</em></h2></div>
-          <p>Практичный сервис, внимательные мастера и запчасти, которые не придётся искать отдельно.</p>
-        </div>
-        <div class="benefit-grid" id="benefitGrid" role="list" aria-label="Преимущества автосервиса"></div>
       </div>
     </section>
 
-    <section class="services section-dark" id="services" aria-labelledby="services-title">
-      <div class="section-shell">
-        <div class="section-label section-label--dark"><span>02 — ЧЕМ ПОМОЖЕМ</span><span>ПО ЗАПИСИ И 24/7</span></div>
-        <div class="section-heading section-heading--dark">
-          <div><p class="eyebrow"><span class="eyebrow__rule"></span> СЕРВИС ДЛЯ ВСЕХ МАРОК</p><h2 id="services-title">От диагностики<br>до <em>ремонта.</em></h2></div>
-          <p>В карточке 2ГИС указаны обслуживание автомобилей разных марок, диагностика и ремонт дизельных двигателей.</p>
-        </div>
-        <div class="service-grid" id="serviceGrid" role="list" aria-label="Профиль автосервиса"></div>
-        <div class="service-cta">
-          <div><span class="service-cta__mark" aria-hidden="true">✳</span><p><strong>Нужна оценка стоимости?</strong><span>Позвоните — подскажем по вашей задаче.</span></p></div>
-          <a class="button button--teal" data-phone-link href="tel:+79393800021"><span>Связаться с мастером</span><span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="contacts section-light" id="contacts" aria-labelledby="contacts-title">
-      <div class="section-shell">
-        <div class="section-label"><span>03 — МЫ НА КАРТЕ</span><span>КАЗАНЬ</span></div>
-        <div class="contacts-layout">
-          <div class="contacts-copy">
-            <p class="eyebrow eyebrow--dark"><span class="eyebrow__rule"></span> ПРИЕЗЖАЙТЕ В ЛЮБОЕ ВРЕМЯ</p>
-            <h2 id="contacts-title">Ваш маршрут<br><em>начинается здесь.</em></h2>
-            <p>Работаем круглосуточно. Позвоните заранее или откройте карточку, чтобы построить маршрут.</p>
-            <a class="button button--dark" data-card-link href="https://2gis.ru/kazan/firm/70000001116126848" target="_blank" rel="noopener noreferrer"><span>Открыть маршрут в 2ГИС</span><span aria-hidden="true">↗</span></a>
+    <section class="section services" id="services">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker">Чем поможем</p>
+            <h2>Работы по основным системам автомобиля</h2>
           </div>
-          <div class="contact-panel">
-            <div class="contact-item">
-              <span class="contact-item__label">АДРЕС</span>
-              <a class="contact-item__value" data-card-link href="https://2gis.ru/kazan/firm/70000001116126848" target="_blank" rel="noopener noreferrer"><span data-address>Малая Заречная ул., 11</span><span class="contact-item__arrow" aria-hidden="true">↗</span></a>
-            </div>
-            <div class="contact-item">
-              <span class="contact-item__label">ТЕЛЕФОН</span>
-              <div class="contact-phone-row">
-                <a class="contact-phone" data-phone-link href="tel:+79393800021"><span data-phone>+7 (939) 380-00-21</span></a>
-                <button class="copy-button" type="button" data-copy-phone aria-label="Скопировать номер телефона"><span aria-hidden="true">▢</span> Копировать</button>
-              </div>
-              <span class="copy-status" data-copy-status role="status" aria-live="polite"></span>
-            </div>
-            <div class="contact-item">
-              <span class="contact-item__label">РЕЖИМ</span>
-              <strong class="contact-item__value contact-item__value--plain" data-hours>Круглосуточно · 24/7</strong>
-            </div>
-            <div class="contact-panel__foot"><span class="cyan-dot"></span> ПРИНИМАЕМ КРУГЛОСУТОЧНО</div>
+          <p class="section-intro">В карточке 2ГИС перечислены услуги по двигателю, трансмиссии, ходовой части и другим системам.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 9h3l2-3h6l2 3h3v8h-3l-1 2H9l-2-2H4z"/><path d="M9 10v4m3-4v4m3-4v4"/></svg></span>
+            <h3>Ремонт двигателя</h3><p>Бензиновые и дизельные двигатели</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5M10 7v3l2 1"/></svg></span>
+            <h3>Компьютерная диагностика</h3><p>Проверка электронных систем автомобиля</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h6l2 3h8v8h-6l-2-3H4z"/><circle cx="8" cy="13" r="1"/><circle cx="17" cy="14" r="1"/></svg></span>
+            <h3>Ремонт трансмиссии</h3><p>АКПП и механические коробки передач</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 15h18M5 15l2-6h10l2 6M7 15v3m10-3v3"/><circle cx="7" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span>
+            <h3>Ремонт ходовой</h3><p>Работы по ходовой части автомобиля</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 8h13l3 3v6H4z"/><path d="M7 8V5h7v3m-6 9h5m5-5h2"/></svg></span>
+            <h3>Система выхлопа</h3><p>Ремонт выхлопной системы</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 6h14M7 6v12m10-12v12M4 18h16M9 10h6m-6 4h6"/></svg></span>
+            <h3>Замена масла</h3><p>Обслуживание автомобиля</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m14 5 5 5M5 19l7-7m-2-2 3-3 5 5-3 3m-5-5-3-3-5 5 3 3"/></svg></span>
+            <h3>Сварочные работы</h3><p>Работы по заявленной услуге</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 15h18l-2-6H5l-2 6Z"/><path d="m7 9 2-3h6l2 3"/><circle cx="7" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/></svg></span>
+            <h3>Легковой автосервис</h3><p>Обслуживание легковых автомобилей</p>
+          </article>
+        </div>
+        <p class="service-footnote reveal">Нужной услуги нет в списке? Позвоните в автосервис и уточните возможность ремонта.</p>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="about-copy reveal">
+          <p class="section-kicker">Тачка · Казань</p>
+          <h2>Сервис для всех марок</h2>
+          <p>Автосервис находится в жилом массиве Караваево, в Авиастроительном районе Казани. По данным карточки 2ГИС, мастерская открыта круглосуточно.</p>
+          <ul class="fact-list">
+            <li><span class="check" aria-hidden="true">✓</span><span>Принимают автомобили разных марок</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Режим работы — круглосуточно</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Адрес и маршрут доступны в 2ГИС</span></li>
+          </ul>
+        </div>
+        <div class="about-visual reveal" role="img" aria-label="Декоративная иллюстрация автомобильного колеса">
+          <div class="visual-wheel"><div class="visual-wheel-core"></div></div>
+          <div class="visual-caption">
+            <strong>По делу. Без лишнего.</strong>
+            <span>Иллюстрация</span>
           </div>
         </div>
-        <a class="gallery-link" data-gallery-link href="https://2gis.ru/kazan/gallery/firm/70000001116126848" target="_blank" rel="noopener noreferrer">
-          <span class="gallery-link__art" aria-hidden="true"><span class="gallery-link__ring">Т</span></span>
-          <span class="gallery-link__text"><small>ФОТОГАЛЕРЕЯ 2ГИС</small><strong>Посмотрите сервис и рабочие места</strong></span>
-          <span class="gallery-link__arrow" aria-hidden="true">↗</span>
+      </div>
+    </section>
+
+    <section class="photos wrap reveal" aria-labelledby="photos-title">
+      <div class="photo-card">
+        <div>
+          <p class="section-kicker">Галерея</p>
+          <h2 id="photos-title">Посмотрите реальные фото мастерской в 2ГИС</h2>
+          <p>В карточке автосервиса размещено 17 фотографий. Откройте галерею 2ГИС, чтобы увидеть оригиналы и актуальные материалы.</p>
+        </div>
+        <a class="button button-primary photo-action" href="https://2gis.ru/kazan/gallery/firm/70000001116126848" target="_blank" rel="noopener noreferrer">
+          Смотреть 17 фото
         </a>
       </div>
     </section>
 
-    <section class="source-note" aria-label="Примечание об источниках">
-      <span class="source-note__icon" aria-hidden="true">i</span>
-      <p data-source-note>Адрес, телефон, круглосуточный режим и профиль сервиса сверены с карточкой 2ГИС. Акции, гарантию и стоимость работ подтвердите у автосервиса.</p>
+    <section class="section contact" id="contacts">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker">Связаться и приехать</p>
+            <h2>Тачка — в Казани</h2>
+          </div>
+          <p class="section-intro">Позвоните, чтобы уточнить услугу и договориться о визите.</p>
+        </div>
+        <div class="contact-grid">
+          <article class="contact-card reveal">
+            <div class="contact-top">
+              <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2 1.5a15 15 0 0 0 5.5 5.5L15 14l5 2v3c0 1.1-.9 2-2 2-8 0-15-7-15-15 0-1.1.9-2 2-2Z"/></svg></span>
+              <h3>Телефон</h3>
+            </div>
+            <p class="contact-value">+7 (939) 380-00-21</p>
+            <p class="contact-meta">Номер указан в карточке 2ГИС</p>
+            <a class="contact-link" href="tel:+79393800021">Позвонить в автосервис</a>
+          </article>
+          <article class="contact-card reveal">
+            <div class="contact-top">
+              <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg></span>
+              <h3>Адрес</h3>
+            </div>
+            <p class="contact-value">Малая Заречная, 11</p>
+            <p class="contact-meta">Караваево, Авиастроительный район, Казань</p>
+            <a class="contact-link" href="https://2gis.ru/kazan/firm/70000001116126848" target="_blank" rel="noopener noreferrer">Открыть адрес в 2ГИС</a>
+          </article>
+          <article class="contact-card contact-full reveal">
+            <div>
+              <div class="contact-top">
+                <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <h3>Режим работы</h3>
+              </div>
+              <p class="contact-value">Круглосуточно</p>
+              <p class="contact-meta">Режим указан в карточке 2ГИС.</p>
+            </div>
+            <a class="button button-secondary" href="https://2gis.ru/kazan/directions/points/%7C49.09384%2C55.877651%3B70000001116126848" target="_blank" rel="noopener noreferrer">Построить маршрут</a>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <a class="brand brand--footer" href="#top" aria-label="Тачка — наверх"><span class="brand__icon" aria-hidden="true">Т</span><span class="brand__word">ТАЧКА<span>АВТОСЕРВИС</span></span></a>
-    <p>Автосервис «Тачка»<br>Казань · круглосуточно</p>
-    <a class="footer-phone" data-phone-link href="tel:+79393800021" aria-label="Позвонить в автосервис">↗</a>
+  <footer class="wrap">
+    <div class="source-note">
+      Адрес, телефон, режим работы, виды услуг и число фотографий сверены по
+      <a href="https://2gis.ru/kazan/firm/70000001116126848" target="_blank" rel="noopener noreferrer">карточке автосервиса «Тачка» в 2ГИС</a>.
+      Фотографии доступны в оригинальной галерее 2ГИС; иллюстрации на этой странице не являются фото объекта.
+    </div>
+    <div class="footer">
+      <a class="brand" href="#top"><span class="brand-mark"><span>ТЧ</span></span><span>тачка</span></a>
+      <span>Автосервис · Казань · Круглосуточно</span>
+    </div>
   </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-button");
+    const menu = document.querySelector("#nav-links");
+    menuButton.addEventListener("click", () => {
+      const isOpen = menu.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
+    });
+    menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+      menu.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Открыть меню");
+    }));
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach((item) => revealObserver.observe(item));
+  </script>
 </body>
 </html>
+
+
